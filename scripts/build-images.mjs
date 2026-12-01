@@ -72,5 +72,25 @@ await sharp(join(SRC, PHOTOS.fruto[0]))
   .jpeg({ quality: 84, mozjpeg: true })
   .toFile(join(OUT, 'og-bio-industria.jpg'));
 
+// Sellos de certificación (los de la página «Certificaciones» de la web anterior).
+// Sin recortar ni retocar: solo WebP (con transparencia si la tienen).
+const SEALS = {
+  'sello-iscc': 'cert-iscc.png',
+  'sello-iscc-2': 'cert-2.jpg',
+  'sello-rspo': 'cert-rspo.png',
+  'sello-kosher': 'cert-kosher.png',
+};
+const seals = {};
+for (const [name, file] of Object.entries(SEALS)) {
+  const input = join(SRC, file);
+  if (!existsSync(input)) throw new Error(`Falta el sello: ${file}`);
+  const buf = await sharp(input).trim({ threshold: 4 }).webp({ quality: 92, alphaQuality: 100 }).toBuffer();
+  const m = await sharp(buf).metadata();
+  writeFileSync(join(OUT, `${name}.webp`), buf);
+  seals[name] = { width: m.width, height: m.height, v: hash(buf) };
+  console.log(name, `${m.width}×${m.height}`);
+}
+
 writeFileSync(join(root, 'src', 'data', 'images.json'), JSON.stringify(manifest, null, 2) + '\n');
-console.log(`${Object.keys(manifest).length} fotos → src/data/images.json`);
+writeFileSync(join(root, 'src', 'data', 'seals.json'), JSON.stringify(seals, null, 2) + '\n');
+console.log(`${Object.keys(manifest).length} fotos → src/data/images.json; ${Object.keys(seals).length} sellos → src/data/seals.json`);

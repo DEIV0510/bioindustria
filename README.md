@@ -25,7 +25,7 @@ npm run check      # revisa tipos
 ## Decisiones
 
 - Colores del logotipo: verde `#90c840` (solo como acento) sobre un negro con un toque de verde; esquinas rectas y marcos desplazados, como en las otras webs del grupo.
-- Textos: solo los que envió el cliente. No se pasan a la web nueva los certificados (ISCC EU/PLUS, RSPO, kosher), la lista de productos ni las noticias de la web vieja: el texto nuevo no los menciona; si aplican a Bio Industria, se agregan.
+- Textos: los que envió el cliente. Certificaciones (ISCC EU/PLUS, RSPO Supply Chain, kosher): las de la página «Certificaciones» de la web vieja, con sus sellos y un resumen de sus textos (el cliente pidió agregarlas, 2026-12-01). No se pasan la lista de productos ni las noticias de la web vieja.
 - Contacto: el de la web actual (+57 318 516 2999, sales@ y coo@bioindustria.org). Ubicación: la del texto nuevo (Parque Industrial Morano, Tucurinca, Magdalena); la web vieja decía «Cr 3 C 7, Parque Industrial Morano LT 1, Santa Marta».
 - Aceite El Tesoro: la etiqueta nueva (2026-11) completa y vertical, sin recortes; enlace a aceiteeltesoro.com.
 - Fotos: reales de Morano Gruppo (fruto de palma, línea de envasado, planta, exportación, racimo).

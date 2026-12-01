@@ -4,6 +4,7 @@ import Picture from '../components/Picture.astro';
 import Icon from '../components/Icon.astro';
 import Contacto from '../components/Contacto.astro';
 import brand from '../data/brand.json';
+import seals from '../data/seals.json';
 import { HOME, SITE } from '../lib/site.ts';
 
 const g = brand['gruppo-v'];
@@ -168,6 +169,40 @@ const g = brand['gruppo-v'];
           ))
         }
       </ol>
+    </div>
+  </section>
+
+  <!-- Certificaciones -->
+  <section class="section certs" id="certificaciones" aria-labelledby="certs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label reveal">Certificaciones</p>
+        <h2 id="certs-title" class="h2 h2--md reveal">
+          <span>Nuestras</span>
+          <span class="section-head__title-2">certificaciones.</span>
+        </h2>
+      </div>
+      <ul class="certs__list" role="list">
+        {
+          HOME.certificaciones.map((c, i) => (
+            <li class="cert reveal" data-delay={i * 90}>
+              <div class="cert__seals">
+                {c.sellos.map((s, k) => {
+                  const d = seals[s as keyof typeof seals];
+                  return <img class="cert__seal" src={`/img/${s}.webp?v=${d.v}`} width={d.width} height={d.height} alt={c.alt[k]} loading="lazy" decoding="async" />;
+                })}
+              </div>
+              <h3 class="cert__title">{c.titulo}</h3>
+              <p class="cert__text">{c.texto}</p>
+              {c.puntos.length > 0 && (
+                <ul class="cert__points" role="list">
+                  {c.puntos.map((p) => <li>{p}</li>)}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 

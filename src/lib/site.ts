@@ -33,6 +33,7 @@ export const NAV = [
   { href: '/#nosotros', label: 'Nosotros' },
   { href: '/#lineas', label: 'Líneas de negocio' },
   { href: '/#integracion', label: 'Morano Gruppo' },
+  { href: '/#certificaciones', label: 'Certificaciones' },
   { href: '/#proposito', label: 'Propósito' },
 ];
 
@@ -91,6 +92,35 @@ export const HOME = {
   ],
   /** Índice de la etapa que hace Bio Industria. */
   cadenaBio: 4,
+
+  // Certificaciones: las de la página «Certificaciones» de la web anterior
+  // (confirmadas por el cliente el 2026-12-01: «Sí, agrégalos»). Textos resumidos de esa página.
+  certificaciones: [
+    {
+      titulo: 'ISCC EU / PLUS',
+      sellos: ['sello-iscc', 'sello-iscc-2'],
+      alt: ['ISCC — Certified Sustainability, Certified GHG Savings', 'ISCC — contributing to responsible sourcing of bio-based materials'],
+      texto:
+        'La certificación ISCC EU prueba el cumplimiento de criterios ambientales, sociales y de trazabilidad. ISCC PLUS extiende la certificación de sostenibilidad a alimentos, piensos, aplicaciones técnicas y químicas y otras bioenergías.',
+      puntos: ['Reducción de emisiones de gases de efecto invernadero', 'Uso sostenible de tierras', 'Protección de biosferas naturales', 'Incremento de la sostenibilidad social'],
+    },
+    {
+      titulo: 'RSPO Supply Chain',
+      sellos: ['sello-rspo'],
+      alt: ['RSPO — Roundtable on Sustainable Palm Oil'],
+      texto:
+        'El estándar de la Mesa Redonda sobre Aceite de Palma Sostenible (RSPO) promueve el uso de aceite de palma sostenible. La certificación de la cadena de suministro garantiza su trazabilidad y seguridad, con evidencias creíbles del uso de fuentes sostenibles.',
+      puntos: [],
+    },
+    {
+      titulo: 'Certificación kosher',
+      sellos: ['sello-kosher'],
+      alt: ['Sellos kosher OU y KLBD'],
+      texto:
+        'Garantiza que la elaboración de los productos e ingredientes cumple con la política de alimentos kosher y con estrictas normas de limpieza, pureza y calidad, un requisito cada vez más valorado en mercados como Europa y Estados Unidos.',
+      puntos: [],
+    },
+  ],
 
   proposito:
     'Nuestro propósito es transformar el potencial agroindustrial de la palma colombiana en productos terminados de alto valor agregado, impulsando la industria nacional y llevando nuestros aceites vegetales a los mercados del mundo.',

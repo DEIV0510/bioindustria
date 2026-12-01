@@ -1283,6 +1283,85 @@
   }
 }
 
+/* Certificaciones: tres tarjetas con sus sellos */
+.certs {
+  background: var(--ivory);
+}
+.certs__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--col-gap);
+  margin: 0;
+  padding: 0;
+}
+.cert {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 14px;
+  padding: clamp(22px, 2.4vw, 32px);
+  background: var(--white);
+  border-top: 2px solid var(--accent);
+}
+.cert__seals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  min-height: 96px;
+  padding-bottom: 18px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line-soft);
+}
+/* Alto fijo (el ancho sale de width/height): sin tamaño propio, una imagen
+   diferida mide 0×0 y no llega a cargarse. */
+.cert__seal {
+  height: 64px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.cert__title {
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.cert__text {
+  font-size: var(--fs-small);
+  color: var(--gray-ink);
+}
+.cert__points {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: var(--fs-small);
+}
+.cert__points li {
+  position: relative;
+  padding-left: 22px;
+}
+.cert__points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 10px;
+  height: 6px;
+  border-left: 1.5px solid var(--accent-ink);
+  border-bottom: 1.5px solid var(--accent-ink);
+  transform: rotate(-45deg);
+}
+@media (max-width: 1023px) {
+  .certs__list {
+    grid-template-columns: 1fr;
+  }
+  .cert__seals {
+    min-height: 0;
+  }
+}
+
 /* Propósito: frase sobre la foto del racimo */
 .aim {
   position: relative;

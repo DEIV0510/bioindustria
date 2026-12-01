@@ -1,0 +1,22 @@
+{
+  "sello-iscc": {
+    "width": 160,
+    "height": 160,
+    "v": "8ccbb4c6"
+  },
+  "sello-iscc-2": {
+    "width": 422,
+    "height": 196,
+    "v": "4338f055"
+  },
+  "sello-rspo": {
+    "width": 414,
+    "height": 49,
+    "v": "3a794f96"
+  },
+  "sello-kosher": {
+    "width": 522,
+    "height": 213,
+    "v": "da90f622"
+  }
+}
