@@ -1,18 +1,17 @@
-# Morano USA — web corporativa
+# Bio Industria S.A.S. — web corporativa
 
-Rediseño de [moranousa.com](https://moranousa.com) con la misma información (en inglés, mercado de EE. UU.): Morano USA, LLC, la plataforma comercial de Morano Gruppo en Estados Unidos. Aceites de palma, grasas vegetales, marca propia (private label), cadena de suministro Colombia → EE. UU., industrias, formatos, sostenibilidad y solicitud de cotización. *From the Palm to the U.S. Market.*
+Rediseño de [bioindustria.org](https://www.bioindustria.org) con el texto que envió el cliente (2026-12-01): Bio Industria, empresa de Morano Gruppo especializada en envasado, marcas propias y exportación de aceites vegetales, con planta en el Parque Industrial Morano (Tucurinca, Magdalena). *From the Palm to the World.*
 
-Web **estática** (Astro): no necesita servidor ni base de datos. Se publica en Vercel o en cualquier hosting subiendo la carpeta `dist/`. Misma familia visual que [moranogruppo.com](https://moranogruppo.com) y [moranoeurope.com](https://moranoeurope.com).
+Web **estática** (Astro), en español. No necesita servidor ni base de datos: se publica en Vercel o en cualquier hosting subiendo la carpeta `dist/`. Misma familia visual que moranogruppo.com, moranoeurope.com y moranousa.com.
 
 ## Cómo se edita
 
 | Qué | Archivo |
 | --- | --- |
-| Todos los textos (portada, productos, industrias, formatos, formulario, contacto, menú) | [src/lib/site.ts](src/lib/site.ts) |
+| Todos los textos (portada, líneas de negocio, cadena de valor, propósito, contacto, menú) | [src/lib/site.ts](src/lib/site.ts) |
 | Portada (orden y estructura de secciones) | [src/pages/index.astro](src/pages/index.astro) |
-| Términos y condiciones comerciales (PDF) | `public/docs/` (lo copia `npm run images` desde el material) |
-| Fotos | originales en `Desktop\MATERIAL-CLIENTES\morano-usa\web-actual` → registrar en `scripts/build-images.mjs` → `npm run images` |
-| Logotipo (fondo claro, fondo oscuro, marca sola, iconos) | `_material/logo-morano-usa.png` → `npm run brand` |
+| Fotos | originales en `Desktop\MATERIAL-CLIENTES\bio-industria\web-actual` → registrar en `scripts/build-images.mjs` → `npm run images` |
+| Logotipo (fondo claro, fondo oscuro, «BIO» e «INDUSTRIA» por separado, iconos) | `_material/logo-bio-industria.png` → `npm run brand` |
 
 ## En local
 
@@ -25,10 +24,10 @@ npm run check      # revisa tipos
 
 ## Decisiones
 
-- Colores del logotipo: azul marino `#002a54` y rojo `#c61e24` (solo como acento); esquinas rectas; marcos desplazados como motivo, igual que en las otras webs del grupo.
-- Los textos son los de la web actual del cliente; no se inventan cifras, clientes ni certificados. El sello ISCC se muestra como en la web actual, con su aclaración: la documentación aplica solo a la entidad, operación y producto correspondientes.
-- Fotos: la del puerto y las de producto son las de la web actual; el resto son fotos reales de Morano Gruppo en Colombia.
-- El formulario de cotización tiene los mismos campos que la web actual y abre el correo con la solicitud redactada para sales@moranousa.com (la web no guarda datos). WhatsApp: el mismo número de la web actual.
-- Dirección: 7901 4th St N, STE 300, St. Petersburg, FL 33702 (la que dio el cliente para Estados Unidos). La página vieja `/contact/` decía Doral, FL: confirmar con el cliente.
-- Las páginas viejas (marcas de techos, cerámica y diseño, blog de prueba, política de privacidad de ejemplo) redirigen a la portada (`vercel.json`). `/commercial-sales-terms-and-conditions/` se mantiene.
-- Google Analytics: la web actual no tiene; si el cliente da un ID, va en `SITE.gaId`.
+- Colores del logotipo: verde `#90c840` (solo como acento) sobre un negro con un toque de verde; esquinas rectas y marcos desplazados, como en las otras webs del grupo.
+- Textos: solo los que envió el cliente. No se pasan a la web nueva los certificados (ISCC EU/PLUS, RSPO, kosher), la lista de productos ni las noticias de la web vieja: el texto nuevo no los menciona; si aplican a Bio Industria, se agregan.
+- Contacto: el de la web actual (+57 318 516 2999, sales@ y coo@bioindustria.org). Ubicación: la del texto nuevo (Parque Industrial Morano, Tucurinca, Magdalena); la web vieja decía «Cr 3 C 7, Parque Industrial Morano LT 1, Santa Marta».
+- Aceite El Tesoro: la etiqueta nueva (2026-11) completa y vertical, sin recortes; enlace a aceiteeltesoro.com.
+- Fotos: reales de Morano Gruppo (fruto de palma, línea de envasado, planta, exportación, racimo).
+- El formulario abre el correo con el mensaje redactado para sales@bioindustria.org (la web no guarda datos).
+- Las páginas viejas (`/services-1`, `/blank-1`, `/blank-2`) redirigen a la portada (`vercel.json`).
