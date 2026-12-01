@@ -1,0 +1,16 @@
+---
+// Pantalla de carga: «BIO» aparece (barrido diagonal), «INDUSTRIA» entra de
+// izquierda a derecha y la cortina sube. Solo en la primera visita de la sesión;
+// sale en cuanto la foto principal está lista (máx. ~1,9 s) y, sin JavaScript, sola.
+import brand from '../data/brand.json';
+const m = brand['bio-mark-reverse'];
+const w = brand['bio-word-reverse'];
+---
+
+<div class="loader" data-loader role="status" aria-label="Cargando Bio Industria">
+  <div class="loader__inner">
+    <img class="loader__mark" src="/brand/bio-mark-reverse.png" width={m.width} height={m.height} alt="" />
+    <img class="loader__word" src="/brand/bio-word-reverse.png" width={w.width} height={w.height} alt="" />
+  </div>
+  <div class="loader__bar" aria-hidden="true"><span></span></div>
+</div>

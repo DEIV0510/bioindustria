@@ -1,0 +1,100 @@
+// Datos generales y textos de bioindustria.org. Los textos son los que envió el
+// cliente (2026-12-01); los datos de contacto, los de la web actual. No se
+// inventan cifras, productos ni certificados.
+export const SITE = {
+  url: 'https://www.bioindustria.org',
+  nombre: 'Bio Industria',
+  razonSocial: 'Bio Industria S.A.S.',
+  lema: 'From the Palm to the World.',
+  descripcion: 'Especialistas en envasado, marcas propias y soluciones de exportación de aceites vegetales. Una empresa de Morano Gruppo.',
+  // Contacto de la web actual.
+  telefono: '+57 318 516 2999',
+  whatsapp: '573185162999',
+  whatsappTexto: 'Hola Bio Industria, quisiera información sobre envasado de aceites vegetales.',
+  emails: [
+    { label: 'Ventas', email: 'sales@bioindustria.org' },
+    { label: 'Operaciones', email: 'coo@bioindustria.org' },
+  ],
+  email: 'sales@bioindustria.org',
+  ubicacion: ['Parque Industrial Morano', 'Tucurinca, Magdalena, Colombia'],
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Parque+Industrial+Morano+Tucurinca+Magdalena+Colombia',
+  /** Google Analytics: la web actual no tiene; si el cliente da un ID, va aquí. */
+  gaId: '',
+  gaHost: 'www.bioindustria.org',
+  gruppo: [
+    { nombre: 'Morano Gruppo', url: 'https://moranogruppo.com/' },
+    { nombre: 'Morano Europe', url: 'https://moranoeurope.com/' },
+    { nombre: 'Morano USA', url: 'https://moranousa.com/' },
+  ],
+  tesoroUrl: 'https://aceiteeltesoro.com/',
+};
+
+export const NAV = [
+  { href: '/#nosotros', label: 'Nosotros' },
+  { href: '/#lineas', label: 'Líneas de negocio' },
+  { href: '/#integracion', label: 'Morano Gruppo' },
+  { href: '/#proposito', label: 'Propósito' },
+];
+
+export const HOME = {
+  heroLabel: 'Bio Industria S.A.S. · Una empresa de Morano Gruppo',
+  heroTitulo: ['From the Palm', 'to the World.'],
+  heroTexto: 'Especialistas en envasado, marcas propias y soluciones de exportación.',
+
+  nosotros: [
+    'Bio Industria S.A.S. es una empresa colombiana que forma parte de Morano Gruppo, grupo empresarial especializado en la cadena de valor de los aceites y grasas vegetales de palma, desde el cultivo y la producción de fruta hasta la extracción, refinación, transformación, envasado y comercialización nacional e internacional.',
+    'Dentro de esta estructura, Bio Industria es el brazo industrial especializado en el envasado y desarrollo comercial de aceites vegetales, conectando la producción agroindustrial con los mercados de consumo masivo, el sector gastronómico y los canales de distribución nacionales e internacionales.',
+  ],
+  planta:
+    'Su planta industrial está ubicada en el Parque Industrial Morano, en Tucurinca, departamento del Magdalena, Colombia, un complejo agroindustrial estratégico donde convergen diferentes procesos de la cadena productiva de la palma.',
+  lineasEnvasado:
+    'La compañía cuenta con infraestructura y líneas de envasado que permiten ofrecer diferentes presentaciones y formatos, adaptándose a las necesidades de clientes, distribuidores, cadenas comerciales e importadores.',
+
+  lineas: [
+    {
+      id: 'envasado-exportacion',
+      titulo: 'Envasado para exportación',
+      texto: 'Producción y acondicionamiento de aceites vegetales en diferentes formatos, orientados a mercados internacionales y adaptados a las necesidades comerciales de cada destino.',
+      foto: 'exportacion',
+      alt: 'Producto envasado listo para exportación',
+      interes: 'Envasado para exportación',
+    },
+    {
+      id: 'private-label',
+      titulo: 'Private Label (marcas privadas)',
+      texto: 'Servicio de envasado de aceites vegetales bajo marcas de terceros, ofreciendo a distribuidores, importadores y cadenas comerciales la posibilidad de desarrollar y comercializar sus propias marcas.',
+      foto: 'linea-llenado',
+      alt: 'Línea de llenado de botellas de aceite',
+      interes: 'Private Label',
+    },
+    {
+      id: 'el-tesoro',
+      titulo: 'Marca propia: Aceite El Tesoro',
+      texto: 'Desarrollo y comercialización de su marca Aceite El Tesoro, orientada a ofrecer productos de calidad para el consumo doméstico, gastronómico y comercial.',
+      foto: 'el-tesoro',
+      alt: 'Aceite vegetal extra fino El Tesoro: «El sabor de lo bien hecho»',
+      interes: 'Aceite El Tesoro',
+      completa: true,
+    },
+  ],
+
+  integracion:
+    'Gracias a su integración con Morano Gruppo, Bio Industria se beneficia de una cadena de suministro que abarca desde el origen agrícola hasta el producto terminado, fortaleciendo la trazabilidad, la eficiencia productiva y la capacidad de respuesta a los mercados internacionales.',
+  // Etapas de la cadena de valor de Morano Gruppo (del primer párrafo del texto).
+  cadena: [
+    'Cultivo y producción de fruta',
+    'Extracción',
+    'Refinación',
+    'Transformación',
+    'Envasado',
+    'Comercialización nacional e internacional',
+  ],
+  /** Índice de la etapa que hace Bio Industria. */
+  cadenaBio: 4,
+
+  proposito:
+    'Nuestro propósito es transformar el potencial agroindustrial de la palma colombiana en productos terminados de alto valor agregado, impulsando la industria nacional y llevando nuestros aceites vegetales a los mercados del mundo.',
+
+  contactoIntro: 'Cuéntenos qué necesita: envasado para exportación, su propia marca o Aceite El Tesoro. Le responderemos con información de presentaciones, formatos y condiciones comerciales.',
+  lineasOpciones: ['Envasado para exportación', 'Private Label', 'Aceite El Tesoro', 'Otro'],
+};

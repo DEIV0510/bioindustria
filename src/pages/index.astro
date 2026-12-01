@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import Contacto from '../components/Contacto.astro';
+import brand from '../data/brand.json';
+import { HOME, SITE } from '../lib/site.ts';
+
+const g = brand['gruppo-v'];
+---
+
+<Base
+  title="Bio Industria | Envasado de aceites vegetales, marcas propias y exportación"
+  description="Bio Industria S.A.S., empresa de Morano Gruppo: envasado de aceites vegetales para exportación, private label y Aceite El Tesoro. Planta en el Parque Industrial Morano, Tucurinca, Magdalena, Colombia."
+  path="/"
+  overlayHeader
+  showLoader
+>
+  <!-- Portada -->
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="hero__media" data-parallax="0.12">
+      <Picture name="fruto" alt="" sizes="100vw" class="hero__pic" priority />
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__content">
+        <p class="label hero__label">{HOME.heroLabel}</p>
+        <h1 id="hero-title" class="display hero__title">
+          <span class="visually-hidden">Bio Industria — </span>
+          <span class="hero__line"><span>{HOME.heroTitulo[0]}</span></span>
+          <span class="hero__line"><span>{HOME.heroTitulo[1]}</span></span>
+        </h1>
+        <p class="lead hero__sub">{HOME.heroTexto}</p>
+        <div class="hero__ctas">
+          <a class="btn btn--accent" href="#lineas">Líneas de negocio <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href="#contacto">Contáctenos</a>
+        </div>
+      </div>
+      <figure class="hero__inset">
+        <div class="framed hero__inset-frame">
+          <div class="photo"><Picture name="envasado" alt="Línea de envasado de aceite vegetal" sizes="(min-width: 1024px) 22vw, 1px" /></div>
+        </div>
+        <figcaption>Línea de envasado</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="hero__foot">
+        <ul class="hero__trust" role="list">
+          <li>Parque Industrial Morano · Magdalena</li>
+          <li>Envasado · Private label · Exportación</li>
+          <li>Una empresa de Morano Gruppo</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiénes somos -->
+  <section class="section about" id="nosotros" aria-labelledby="about-title">
+    <div class="wrap grid about__grid">
+      <div class="about__text">
+        <p class="label reveal">Quiénes somos</p>
+        <h2 id="about-title" class="h2 h2--md reveal">
+          <span>Envasado, marcas propias</span>
+          <span class="about__title-2">y exportación.</span>
+        </h2>
+        <p class="lead reveal">{HOME.nosotros[0]}</p>
+        <p class="muted reveal">{HOME.nosotros[1]}</p>
+        <a class="about__gruppo reveal" href={SITE.gruppo[0].url} rel="noopener" target="_blank">
+          <img src="/brand/gruppo-v.png" width={g.width} height={g.height} alt="Morano Gruppo" loading="lazy" decoding="async" />
+          <span>
+            <span class="about__gruppo-k">Parte de</span>
+            <span class="about__gruppo-n">Morano Gruppo <Icon name="arrow" /></span>
+          </span>
+        </a>
+      </div>
+      <figure class="about__media reveal">
+        <div class="framed about__frame">
+          <div class="reveal-mask photo">
+            <Picture name="planta-aerea" alt="Vista aérea de una planta industrial de Morano Gruppo en Colombia" sizes="(min-width: 1024px) 40vw, 92vw" />
+          </div>
+        </div>
+        <figcaption>Morano Gruppo · Colombia</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Planta -->
+  <section class="purpose" aria-label="Nuestra planta">
+    <div class="wrap purpose__grid">
+      <div class="purpose__item reveal">
+        <h2 class="purpose__h">Parque Industrial Morano</h2>
+        <p class="purpose__text">{HOME.planta}</p>
+      </div>
+      <div class="purpose__item reveal" data-delay="120">
+        <h2 class="purpose__h">Infraestructura y líneas de envasado</h2>
+        <p class="purpose__text">{HOME.lineasEnvasado}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Líneas de negocio -->
+  <section class="section biz" id="lineas" aria-labelledby="biz-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label reveal">Líneas de negocio</p>
+        <h2 id="biz-title" class="h2 h2--md reveal">
+          <span>Nuestras líneas</span>
+          <span class="section-head__title-2">de negocio.</span>
+        </h2>
+      </div>
+      <ol class="biz__list" role="list">
+        {
+          HOME.lineas.map((l, i) => (
+            <li class:list={['biz__row', { 'biz__row--alt': i % 2 === 1, 'biz__row--completa': l.completa }]} id={l.id}>
+              <figure class="biz__media reveal">
+                <div class="framed biz__frame">
+                  <div class="reveal-mask photo">
+                    <Picture name={l.foto as any} alt={l.alt} sizes={l.completa ? '(min-width: 1024px) 380px, 80vw' : '(min-width: 1024px) 44vw, 92vw'} />
+                  </div>
+                </div>
+              </figure>
+              <div class="biz__body">
+                <span class="biz__n num reveal">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="biz__title reveal">{l.titulo}</h3>
+                <p class="biz__text reveal">{l.texto}</p>
+                <div class="biz__links reveal">
+                  <a class="link" href="#contacto" data-product={l.interes}>
+                    Solicitar información <Icon name="arrow" />
+                  </a>
+                  {
+                    l.completa && (
+                      <a class="link biz__web" href={SITE.tesoroUrl} rel="noopener" target="_blank">
+                        aceiteeltesoro.com
+                      </a>
+                    )
+                  }
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Integración con Morano Gruppo -->
+  <section class="section pl" id="integracion" aria-labelledby="int-title">
+    <div class="wrap grid pl__grid">
+      <div class="pl__intro">
+        <p class="label reveal">Integración con Morano Gruppo</p>
+        <h2 id="int-title" class="h2 h2--md reveal">
+          <span>Del origen agrícola</span>
+          <span class="pl__title-2">al producto terminado.</span>
+        </h2>
+        <p class="lead reveal">{HOME.integracion}</p>
+        <a class="btn btn--accent reveal" href={SITE.gruppo[0].url} rel="noopener" target="_blank">Conozca Morano Gruppo <Icon name="arrow" /></a>
+      </div>
+      <ol class="pl__steps" role="list" aria-label="Cadena de valor de Morano Gruppo">
+        {
+          HOME.cadena.map((s, i) => (
+            <li class:list={['pl__step reveal', { 'pl__step--bio': i === HOME.cadenaBio }]} data-delay={i * 70}>
+              <span class="pl__n num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="pl__name">
+                {s}
+                {i === HOME.cadenaBio && <span class="pl__tag">Bio Industria</span>}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Propósito -->
+  <section class="aim" id="proposito" aria-labelledby="aim-title">
+    <div class="aim__media" aria-hidden="true">
+      <Picture name="racimo" alt="" sizes="100vw" />
+    </div>
+    <div class="aim__shade" aria-hidden="true"></div>
+    <div class="wrap aim__inner">
+      <p id="aim-title" class="label reveal">Nuestro propósito</p>
+      <p class="aim__text reveal">{HOME.proposito}</p>
+      <p class="aim__sign reveal">{SITE.lema}</p>
+    </div>
+  </section>
+
+  <Contacto />
+</Base>

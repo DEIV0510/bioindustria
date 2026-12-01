@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import brand from '../data/brand.json';
+import { NAV, SITE } from '../lib/site.ts';
+const year = new Date().getFullYear();
+const g = brand['gruppo-v'];
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo class="site-footer__logo" on="dark" eager={false} />
+        <p class="site-footer__desc">{SITE.razonSocial}. {SITE.descripcion}</p>
+        <p class="site-footer__slogan">{SITE.lema}</p>
+      </div>
+      <nav class="site-footer__col" aria-label="Navegación">
+        <h2 class="site-footer__h">Navegación</h2>
+        <ul role="list">
+          <li><a href="/">Inicio</a></li>
+          {NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li><a href="/#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__col" aria-label="Morano Gruppo">
+        <h2 class="site-footer__h">Morano Gruppo</h2>
+        <a class="site-footer__gruppo" href={SITE.gruppo[0].url} rel="noopener" target="_blank" aria-label="Morano Gruppo (se abre en una pestaña nueva)">
+          <img src="/brand/gruppo-v-reverse.png" width={g.width} height={g.height} alt="Morano Gruppo" loading="lazy" decoding="async" />
+        </a>
+        <ul role="list">
+          {SITE.gruppo.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.nombre}</a></li>)}
+          <li><a href={SITE.tesoroUrl} rel="noopener" target="_blank">Aceite El Tesoro</a></li>
+        </ul>
+      </nav>
+      <address class="site-footer__col site-footer__contact">
+        <h2 class="site-footer__h">Contacto</h2>
+        <p>
+          <span class="site-footer__place">Planta</span>
+          <a href={SITE.mapsUrl} rel="noopener" target="_blank">
+            {SITE.ubicacion[0]}
+            <br />
+            {SITE.ubicacion[1]}
+          </a>
+        </p>
+        {SITE.emails.map((e) => <p><a href={`mailto:${e.email}`}>{e.email}</a></p>)}
+        <p class="site-footer__social">
+          <a href={`https://wa.me/${SITE.whatsapp}`} rel="noopener" target="_blank"><Icon name="whatsapp" size={20} /> {SITE.telefono}</a>
+        </p>
+      </address>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {year} {SITE.razonSocial}. Todos los derechos reservados.</p>
+      <p>Una empresa de Morano Gruppo</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,30 @@
+{
+  "bio": {
+    "width": 640,
+    "height": 509
+  },
+  "bio-reverse": {
+    "width": 640,
+    "height": 509
+  },
+  "bio-mark": {
+    "width": 640,
+    "height": 410
+  },
+  "bio-mark-reverse": {
+    "width": 640,
+    "height": 410
+  },
+  "bio-word-reverse": {
+    "width": 640,
+    "height": 90
+  },
+  "gruppo-v": {
+    "width": 443,
+    "height": 260
+  },
+  "gruppo-v-reverse": {
+    "width": 443,
+    "height": 260
+  }
+}
