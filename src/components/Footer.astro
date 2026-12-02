@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import brand from '../data/brand.json';
-import { NAV, SITE } from '../lib/site.ts';
+import { HOME, NAV, SITE } from '../lib/site.ts';
 const year = new Date().getFullYear();
 const g = brand['gruppo-v'];
 ---
@@ -12,7 +12,7 @@ const g = brand['gruppo-v'];
     <div class="site-footer__top">
       <div class="site-footer__brand">
         <Logo class="site-footer__logo" on="dark" eager={false} />
-        <p class="site-footer__desc">{SITE.razonSocial}. {SITE.descripcion}</p>
+        <p class="site-footer__desc">{SITE.razonSocial}. {HOME.calidad.lema}</p>
         <p class="site-footer__slogan">{SITE.lema}</p>
       </div>
       <nav class="site-footer__col" aria-label="Navegación">

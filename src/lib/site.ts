@@ -57,7 +57,10 @@ export const HOME = {
       titulo: 'Envasado para exportación',
       texto: 'Producción y acondicionamiento de aceites vegetales en diferentes formatos, orientados a mercados internacionales y adaptados a las necesidades comerciales de cada destino.',
       foto: 'exportacion',
-      alt: 'Producto envasado listo para exportación',
+      alt: 'Montacargas cargando un contenedor con cajas de Aceite El Tesoro',
+      // Segunda foto de la fila (enviada por el cliente el 2026-12-02)
+      foto2: 'contenedor',
+      alt2: 'Contenedor lleno de cajas de producto envasado',
       interes: 'Envasado para exportación',
     },
     {
@@ -78,6 +81,25 @@ export const HOME = {
       completa: true,
     },
   ],
+
+  // Calidad y presentaciones: datos de la pieza gráfica del cliente (2026-12-02),
+  // pasados a texto (la pieza dice «tu marca»; aquí, «su marca», como el resto de la web).
+  calidad: {
+    lema: 'Envasamos calidad, impulsamos marcas, conectamos al mundo.',
+    titulo: ['Calidad que se ve,', 'se siente y se confía.'],
+    texto: 'En Bio Industria cuidamos cada detalle de nuestro envasado para garantizar productos seguros, prácticos y de la más alta calidad.',
+    excelencia: 'Envasado de excelencia: tecnología de punta, personal calificado y materiales de la más alta calidad.',
+    presentaciones: ['220 ml', '250 ml', '500 ml', '900 ml', '1,5 L', '3 L', '5 L', '10 L', '20 L'],
+    presentacionesTexto: 'Presentaciones diseñadas para cada necesidad del mercado y de su marca.',
+    pilares: [
+      { titulo: 'Calidad certificada', texto: 'Procesos que cumplen estándares internacionales.' },
+      { titulo: 'Inocuidad garantizada', texto: 'Comprometidos con la seguridad y la confianza de nuestros clientes.' },
+      { titulo: 'Protección', texto: 'Envases resistentes que conservan la calidad del producto.' },
+      { titulo: 'Tecnología', texto: 'Equipos modernos que aseguran precisión y eficiencia.' },
+      { titulo: 'Versatilidad', texto: 'Soluciones de envasado para marcas propias y de terceros.' },
+      { titulo: 'Alcance global', texto: 'Listos para llevar sus productos a cualquier destino.' },
+    ],
+  },
 
   integracion:
     'Gracias a su integración con Morano Gruppo, Bio Industria se beneficia de una cadena de suministro que abarca desde el origen agrícola hasta el producto terminado, fortaleciendo la trazabilidad, la eficiencia productiva y la capacidad de respuesta a los mercados internacionales.',
@@ -125,6 +147,8 @@ export const HOME = {
   proposito:
     'Nuestro propósito es transformar el potencial agroindustrial de la palma colombiana en productos terminados de alto valor agregado, impulsando la industria nacional y llevando nuestros aceites vegetales a los mercados del mundo.',
 
-  contactoIntro: 'Cuéntenos qué necesita: envasado para exportación, su propia marca o Aceite El Tesoro. Le responderemos con información de presentaciones, formatos y condiciones comerciales.',
+  // «Tu marca, nuestro compromiso» viene de la pieza gráfica del cliente (2026-12-02).
+  contactoTitulo: ['Su marca,', 'nuestro compromiso.'],
+  contactoIntro: 'Somos su aliado estratégico en envasado, maquila y exportación de aceites vegetales. Cuéntenos qué necesita y le responderemos con información de presentaciones, formatos y condiciones comerciales.',
   lineasOpciones: ['Envasado para exportación', 'Private Label', 'Aceite El Tesoro', 'Otro'],
 };

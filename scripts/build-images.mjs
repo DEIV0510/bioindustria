@@ -28,8 +28,12 @@ const PHOTOS = {
   envasado: ['gruppo_2026_08_WhatsApp-Image-2026-07-17-at-22.26.07-2.jpeg', 'foto'],
   // Quiénes somos: planta del grupo
   'planta-aerea': ['gruppo_2026_08_WhatsApp-Image-2026-08-06-at-23.03.28.jpeg', 'foto'],
-  // Líneas de negocio
-  exportacion: ['gruppo_2026_08_WhatsApp-Image-2026-08-06-at-22.58.26.jpeg', 'foto'],
+  // Líneas de negocio (exportación: fotos enviadas por el cliente el 2026-12-02)
+  exportacion: ['2026-12-02_exportacion-montacargas-el-tesoro.jpeg', 'foto'],
+  contenedor: ['2026-12-02_contenedor-cajas.jpeg', 'foto'],
+  // Calidad y presentaciones: recorte de las botellas de la pieza gráfica del
+  // cliente (2026-12-02), sin su texto; los datos de la pieza van como texto.
+  presentaciones: ['2026-12-02_botellas-presentaciones-recorte.png', 'foto'],
   'linea-llenado': ['gruppo_2026_08_WhatsApp-Image-2026-08-06-at-22.52.16-scaled.jpeg', 'foto'],
   // Aceite El Tesoro: etiqueta nueva (enviada por el cliente el 2026-11-11), completa
   'el-tesoro': ['gruppo_el-tesoro-etiqueta-nueva-2026-11.jpeg', 'foto'],

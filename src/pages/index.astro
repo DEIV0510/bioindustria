@@ -115,9 +115,20 @@ const g = brand['gruppo-v'];
             <li class:list={['biz__row', { 'biz__row--alt': i % 2 === 1, 'biz__row--completa': l.completa }]} id={l.id}>
               <figure class="biz__media reveal">
                 <div class="framed biz__frame">
-                  <div class="reveal-mask photo">
-                    <Picture name={l.foto as any} alt={l.alt} sizes={l.completa ? '(min-width: 1024px) 380px, 80vw' : '(min-width: 1024px) 44vw, 92vw'} />
-                  </div>
+                  {l.foto2 ? (
+                    <div class="biz__pair">
+                      <div class="reveal-mask photo">
+                        <Picture name={l.foto as any} alt={l.alt} sizes="(min-width: 1024px) 22vw, 46vw" />
+                      </div>
+                      <div class="reveal-mask photo">
+                        <Picture name={l.foto2 as any} alt={l.alt2 ?? ''} sizes="(min-width: 1024px) 22vw, 46vw" />
+                      </div>
+                    </div>
+                  ) : (
+                    <div class="reveal-mask photo">
+                      <Picture name={l.foto as any} alt={l.alt} sizes={l.completa ? '(min-width: 1024px) 380px, 80vw' : '(min-width: 1024px) 44vw, 92vw'} />
+                    </div>
+                  )}
                 </div>
               </figure>
               <div class="biz__body">
@@ -137,6 +148,48 @@ const g = brand['gruppo-v'];
                   }
                 </div>
               </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Calidad y presentaciones (datos de la pieza gráfica del cliente) -->
+  <section class="section quality" id="presentaciones" aria-labelledby="quality-title">
+    <div class="wrap">
+      <div class="grid quality__grid">
+        <div class="quality__intro">
+          <p class="label reveal">Envasado de excelencia</p>
+          <h2 id="quality-title" class="h2 h2--md reveal">
+            <span>{HOME.calidad.titulo[0]}</span>
+            <span class="section-head__title-2">{HOME.calidad.titulo[1]}</span>
+          </h2>
+          <p class="lead reveal">{HOME.calidad.texto}</p>
+          <p class="muted reveal">{HOME.calidad.excelencia}</p>
+        </div>
+        <figure class="quality__media framed reveal">
+          <div class="reveal-mask photo">
+            <Picture name="presentaciones" alt="Botellas y garrafas de aceite vegetal envasado, de 220 ml a 20 L" sizes="(min-width: 1024px) 46vw, 92vw" />
+          </div>
+        </figure>
+      </div>
+
+      <div class="sizes reveal">
+        <h3 class="sizes__title">Diferentes presentaciones</h3>
+        <ul class="sizes__list" role="list">
+          {HOME.calidad.presentaciones.map((p) => <li class="num">{p}</li>)}
+        </ul>
+        <p class="sizes__note">{HOME.calidad.presentacionesTexto}</p>
+      </div>
+
+      <ol class="pillars" role="list">
+        {
+          HOME.calidad.pilares.map((p, i) => (
+            <li class="pillars__item reveal" data-delay={(i % 3) * 80}>
+              <span class="pillars__n num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="pillars__title">{p.titulo}</h3>
+              <p>{p.texto}</p>
             </li>
           ))
         }

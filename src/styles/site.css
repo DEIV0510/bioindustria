@@ -1220,6 +1220,15 @@
   grid-column: 1 / span 5;
   grid-row: 1;
 }
+/* Exportación: dos fotos verticales lado a lado */
+.biz__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.biz__pair .photo {
+  aspect-ratio: 3 / 4;
+}
 /* El Tesoro: la etiqueta completa, vertical, sin recorte ni laterales */
 .biz__row--completa .biz__media {
   grid-column: 2 / span 4;
@@ -1280,6 +1289,121 @@
   .biz__row--completa .biz__media {
     justify-self: start;
     width: min(100% - 18px, 340px);
+  }
+}
+
+/* Calidad y presentaciones */
+.quality {
+  background: var(--paper);
+  border-top: 1px solid var(--line-soft);
+}
+.quality__grid {
+  row-gap: 40px;
+  align-items: center;
+}
+.quality__intro {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+.quality__intro .h2 {
+  display: grid;
+}
+.quality__intro .lead {
+  max-width: 40ch;
+}
+.quality__media {
+  grid-column: 7 / -1;
+  --frame-x: 18px;
+  --frame-y: 18px;
+}
+.quality__media .photo {
+  aspect-ratio: 817 / 408;
+  background: var(--line-soft);
+}
+.sizes {
+  display: grid;
+  gap: 16px;
+  margin-top: clamp(48px, 6vw, 80px);
+  padding: clamp(22px, 3vw, 36px);
+  background: var(--navy);
+  color: var(--white);
+}
+.sizes__title {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+}
+.sizes__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+.sizes__list li {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sizes__note {
+  font-size: var(--fs-small);
+  color: rgba(255, 255, 255, 0.78);
+}
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--col-gap);
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: 0;
+}
+.pillars__item {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 20px 0 26px;
+  border-top: 1px solid var(--line);
+}
+.pillars__n {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-ink);
+}
+.pillars__title {
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.pillars__item p {
+  font-size: var(--fs-small);
+  color: var(--gray-ink);
+  max-width: 34ch;
+}
+@media (max-width: 1023px) {
+  .quality__intro,
+  .quality__media {
+    grid-column: 1 / -1;
+  }
+  .quality__media {
+    width: calc(100% - 18px);
+  }
+  .pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .sizes__list li {
+    padding: 6px 10px;
+    font-size: 0.875rem;
+  }
+  .pillars__title {
+    font-size: 1rem;
   }
 }
 
