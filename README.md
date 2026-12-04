@@ -2,7 +2,15 @@
 
 Rediseño de [bioindustria.org](https://www.bioindustria.org) con el texto que envió el cliente (2026-12-01): Bio Industria, empresa de Morano Gruppo especializada en envasado, marcas propias y exportación de aceites vegetales, con planta en el Parque Industrial Morano (Tucurinca, Magdalena). *From the Palm to the World.*
 
-Web **estática** (Astro), en español. No necesita servidor ni base de datos: se publica en Vercel o en cualquier hosting subiendo la carpeta `dist/`. Misma familia visual que moranogruppo.com, moranoeurope.com y moranousa.com.
+Web **estática** (Astro), en español. No necesita servidor ni base de datos. Misma familia visual que moranogruppo.com, moranoeurope.com y moranousa.com.
+
+## Dónde está publicada
+
+- **www.bioindustria.org**: hosting de Hostinger de Morano Gruppo (plan Unlimited, el mismo de moranogruppo.com, moranoeurope.com y moranousa.com; sitio PHP/HTML `bioindustria.org`, desde el 2026-12-04). No depende de Vercel.
+- Para actualizar: `npm run build` → comprimir el **contenido** de `dist/` (incluye `.htaccess` y `_astro/.htaccess`) → hPanel → bioindustria.org → Archivos → subir a `public_html` y extraer (o reemplazar solo los archivos cambiados).
+- El dominio sigue registrado en **Wix** (renueva el 31 may 2027). En Wix → Dominios → bioindustria.org → Registros DNS: A `@` → `82.25.113.249`; CNAME `www` y `en` → `bioindustria.org`. MX/TXT de Google Workspace y los `_domainkey`/`sg` sin tocar. Wix muestra «Tu dominio está configurado para apuntar fuera de Wix»: es lo esperado, **no pulsar «Reintentar»** (devolvería el dominio a la web vieja).
+- `en.bioindustria.org` (la versión en inglés de la web vieja) redirige a la portada: `public_html/en/.htaccess` en Hostinger.
+- `bioindustria.vercel.app` (Vercel, push a main) queda solo como vista previa.
 
 ## Cómo se edita
 
@@ -30,4 +38,4 @@ npm run check      # revisa tipos
 - Aceite El Tesoro: la etiqueta nueva (2026-11) completa y vertical, sin recortes; enlace a aceiteeltesoro.com.
 - Fotos: reales de Morano Gruppo (fruto de palma, línea de envasado, planta, exportación, racimo).
 - El formulario abre el correo con el mensaje redactado para sales@bioindustria.org (la web no guarda datos).
-- Las páginas viejas (`/services-1`, `/blank-1`, `/blank-2`) redirigen a la portada (`vercel.json`).
+- Las páginas viejas (`/services-1`, `/blank-1`, `/blank-2`) redirigen a la portada (`public/.htaccess` en Hostinger; `vercel.json` en la vista previa). El dominio canónico es `https://www.bioindustria.org` (el `.htaccess` lleva ahí `bioindustria.org` y `http`).
